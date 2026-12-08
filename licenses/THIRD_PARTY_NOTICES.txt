@@ -12,6 +12,7 @@
   FFmpeg のソース：https://github.com/FFmpeg/FFmpeg
   WebAssembly化の手順：mediabunny リポジトリの packages/aac-encoder
 - pptxgenjs 4.0.1 — MIT — https://github.com/gitbrent/PptxGenJS（pptxgenjs_LICENSE.txt）
+- gifenc 1.0.3 — MIT — https://github.com/mattdesl/gifenc（メール用の動く画像）（gifenc_LICENSE.md）
 - jszip 3.10.2 — MIT または GPL-3.0 の選択（本アプリは MIT を選択）（jszip_LICENSE.md）
 - pako 1.0.11 — MIT AND Zlib（pako_LICENSE.txt）
 - そのほか pptxgenjs の依存（image-size, queue, inherits, lie, immediate, readable-stream,
