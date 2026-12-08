@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer" />
 <title>操作動画メモ</title>
 <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-BlYEjqA_.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-EgHLUyEt.css">
+  <script type="module" crossorigin src="./assets/index-B4EFAvWL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BtoOwdRF.css">
 </head>
 <body>
 <header class="topbar">
@@ -138,16 +138,25 @@
         <div id="propsPanel"></div>
       </aside>
       <div class="timeline-wrap">
+        <div class="cutbar" role="group" aria-label="不要な部分を消す">
+          <span class="cut-title">✂ 不要な部分を消す</span>
+          <span class="cut-step"><b>①</b> 消したい部分の<b>始め</b>で</span>
+          <button id="btnCutFrom" class="secondary">ここから削除</button>
+          <span class="cut-step"><b>②</b> 消したい部分の<b>終わり</b>で</span>
+          <button id="btnCutTo" class="danger" disabled>ここまで削除</button>
+          <button id="btnCutCancel" class="ghost small" hidden>やめる</button>
+          <span id="cutGuide" class="small"></span>
+        </div>
         <div class="tl-controls">
-          <button id="btnTrimStart" class="ghost small" title="再生位置より前を使わない">ここを開始点に</button>
-          <button id="btnTrimEnd" class="ghost small" title="再生位置より後ろを使わない">ここを終了点に</button>
-          <span class="sep-v"></span>
-          <span id="selInfo" class="small muted">タイムラインをドラッグすると範囲を選べます</span>
-          <label class="small">範囲 <input id="selStart" type="text" size="6" placeholder="開始" aria-label="選択範囲の開始（分:秒）" />〜<input id="selEnd" type="text" size="6" placeholder="終了" aria-label="選択範囲の終了（分:秒）" /></label>
-          <button id="btnCutSel" class="danger small" disabled>この部分を削除</button>
-          <button id="btnMuteSel" class="ghost small" disabled>この部分を無音</button>
-          <button id="btnClearSel" class="ghost small" disabled>選択解除</button>
+          <span id="selInfo" class="small muted">下の帯をドラッグして範囲を選ぶこともできます</span>
+          <button id="btnCutSel" class="danger small" hidden>選んだ部分を削除</button>
+          <button id="btnMuteSel" class="ghost small" hidden>選んだ部分を無音</button>
+          <button id="btnClearSel" class="ghost small" hidden>選択をやめる</button>
           <button id="btnRestoreCut" class="secondary small" hidden>この削除を取り消す</button>
+          <label class="small">範囲 <input id="selStart" type="text" size="6" placeholder="開始" aria-label="選択範囲の開始（分:秒）" />〜<input id="selEnd" type="text" size="6" placeholder="終了" aria-label="選択範囲の終了（分:秒）" /></label>
+          <span class="sep-v"></span>
+          <button id="btnTrimStart" class="ghost small" title="再生位置より前を使わない">ここを動画の始まりに</button>
+          <button id="btnTrimEnd" class="ghost small" title="再生位置より後ろを使わない">ここを動画の終わりに</button>
           <span class="spacer"></span>
           <span id="outLen" class="small"></span>
           <label class="small">拡大 <input id="tlZoom" type="range" min="1" max="40" value="1" step="0.5" /></label>
@@ -192,9 +201,27 @@
         <div class="row">
           <button id="btnDownloadMp4" class="primary" disabled>MP4を保存</button>
           <button id="btnPptx" class="secondary" disabled>動画入りPowerPointを保存</button>
-          <label class="check small"><input type="checkbox" id="chkPptTitle" checked /> スライドにタイトルを入れる</label>
         </div>
-        <div id="pptxMsg" class="small muted"></div>
+        <div id="pptxMsg" class="small muted">PowerPointは、動画がスライド全体にぴったり入る大きさで作ります（題名なし）。</div>
+        <div class="gifbox">
+          <h3>メール本文に貼る（動く画像）</h3>
+          <div class="row">
+            <label class="small">幅 <select id="gifWidth"><option value="640">640px（軽い）</option><option value="800" selected>800px（おすすめ）</option><option value="960">960px</option><option value="1280">1280px（文字を読みやすく）</option></select></label>
+            <label class="small">なめらかさ <select id="gifFps"><option value="5">5コマ/秒（軽い）</option><option value="8" selected>8コマ/秒</option><option value="12">12コマ/秒</option></select></label>
+            <button id="btnGif" class="secondary" disabled>動く画像を作る</button>
+            <button id="btnCancelGif" class="ghost small" hidden>取り消し</button>
+          </div>
+          <div id="gifProg" hidden><progress id="gifBar" max="1" value="0"></progress></div>
+          <div id="gifResult" hidden>
+            <img id="gifPreview" alt="メール用の動く画像" />
+            <div id="gifInfo" class="small"></div>
+            <div class="row">
+              <button id="btnCopyGif" class="primary">コピー（メール本文に貼り付け）</button>
+              <button id="btnSaveGif" class="ghost">画像ファイルとして保存</button>
+            </div>
+          </div>
+          <p class="small muted">メールは動画を本文の中で再生できないため、音声なしの「動く画像（GIF）」にします。Gmail・新しいOutlookでは本文の中で動きます。古いOutlook（デスクトップ版）では最初の1コマだけになることがあります。音声が必要な場合や長い動画は、MP4を添付してください。コピーで貼れない場合は「画像ファイルとして保存」し、メール本文へドラッグしてください。</p>
+        </div>
         <details class="small">
           <summary>PowerPointに自分で入れる場合</summary>
           <ol>
