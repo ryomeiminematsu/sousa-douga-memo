@@ -1,0 +1,21 @@
+操作動画メモ　第三者ソフトウェアの表示
+
+このアプリには次のソフトウェアが含まれています（版は package-lock.json で固定）。
+
+- mediabunny 1.66.5 — MPL-2.0 — https://github.com/Vanilagy/mediabunny
+  （動画の読み書き・WebCodecs）。ライセンス本文：mediabunny_LICENSE_MPL-2.0.txt
+- @mediabunny/aac-encoder 1.66.5 — MPL-2.0（同上リポジトリ）
+  内部に FFmpeg の AAC エンコーダー（LGPL-2.1 以降）を WebAssembly 化したものを含みます。
+  assets/mediabunny-aac-encoder-*.js という独立したファイルとして配信し、
+  ブラウザにAACエンコーダーが無い場合だけ読み込みます（Windows の Edge/Chrome では通常読み込みません）。
+  FFmpeg のライセンス：FFmpeg_LICENSE.md, FFmpeg_COPYING.LGPLv2.1.txt
+  FFmpeg のソース：https://github.com/FFmpeg/FFmpeg
+  WebAssembly化の手順：mediabunny リポジトリの packages/aac-encoder
+- pptxgenjs 4.0.1 — MIT — https://github.com/gitbrent/PptxGenJS（pptxgenjs_LICENSE.txt）
+- jszip 3.10.2 — MIT または GPL-3.0 の選択（本アプリは MIT を選択）（jszip_LICENSE.md）
+- pako 1.0.11 — MIT AND Zlib（pako_LICENSE.txt）
+- そのほか pptxgenjs の依存（image-size, queue, inherits, lie, immediate, readable-stream,
+  core-util-is, isarray, process-nextick-args, safe-buffer, string_decoder, util-deprecate,
+  setimmediate, https）— MIT または ISC
+
+H.264 / AAC の符号化は、原則として利用者のブラウザ（Edge/Chrome）に組み込まれた機能を使います。
